@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CP Tracker — 300-Question Roadmap</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">CP</span>
+          <div class="brand-text">
+            <h1>CP Tracker</h1>
+            <p class="subtitle">300-Question CP &amp; DSA Roadmap</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" id="export-btn" class="btn btn-secondary" title="Export progress as JSON">
+            Export JSON
+          </button>
+          <label class="btn btn-secondary file-btn" title="Import progress from JSON">
+            Import JSON
+            <input type="file" id="import-input" accept=".json,application/json" hidden />
+          </label>
+          <button type="button" id="reset-btn" class="btn btn-danger-ghost" title="Reset all progress">
+            Reset
+          </button>
+          <button type="button" id="theme-toggle" class="btn btn-icon" aria-label="Toggle dark mode" title="Toggle theme">
+            <span id="theme-icon" aria-hidden="true">☾</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Dashboard Stats -->
+      <section class="dashboard" aria-label="Progress Overview">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Total Questions</span>
+            <span class="stat-value" id="stat-total">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Solved</span>
+            <span class="stat-value stat-accent" id="stat-solved">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Unsolved</span>
+            <span class="stat-value" id="stat-unsolved">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Completion</span>
+            <span class="stat-value" id="stat-percent">0%</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Current Streak</span>
+            <span class="stat-value"><span id="stat-current-streak">0</span> <span class="stat-unit">days</span></span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Longest Streak</span>
+            <span class="stat-value"><span id="stat-longest-streak">0</span> <span class="stat-unit">days</span></span>
+          </div>
+        </div>
+
+        <div class="progress-panel">
+          <div class="progress-header">
+            <span class="progress-title">Overall Progress</span>
+            <span class="progress-meta" id="progress-summary">0 of 0 solved</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overall-progress-track">
+            <div class="progress-fill" id="overall-progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Activity Heatmap -->
+        <div class="heatmap-panel">
+          <div class="heatmap-header">
+            <div>
+              <h2 class="panel-title">Daily Activity</h2>
+              <p class="panel-subtitle" id="heatmap-summary">0 questions solved in the last 365 days</p>
+            </div>
+            <div class="heatmap-legend" aria-label="Activity intensity legend">
+              <span>Less</span>
+              <span class="legend-cell level-0" title="0 questions"></span>
+              <span class="legend-cell level-1" title="1 question"></span>
+              <span class="legend-cell level-2" title="2 questions"></span>
+              <span class="legend-cell level-3" title="3–4 questions"></span>
+              <span class="legend-cell level-4" title="5+ questions"></span>
+              <span>More</span>
+            </div>
+          </div>
+          <div class="heatmap-scroll">
+            <div class="heatmap-wrapper">
+              <div class="heatmap-months" id="heatmap-months"></div>
+              <div class="heatmap-body">
+                <div class="heatmap-weekdays" aria-hidden="true">
+                  <span></span>
+                  <span>Mon</span>
+                  <span></span>
+                  <span>Wed</span>
+                  <span></span>
+                  <span>Fri</span>
+                  <span></span>
+                </div>
+                <div class="heatmap-grid" id="heatmap-grid" role="grid" aria-label="365-day activity heatmap"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Duplicate URL / Entry Notice -->
+      <div id="duplicate-banner" class="notice-banner" hidden>
+        <div class="notice-content">
+          <strong>Duplicate check:</strong>
+          <span id="duplicate-banner-text"></span>
+        </div>
+        <button type="button" id="filter-duplicates-btn" class="btn btn-link">Show duplicates</button>
+      </div>
+
+      <!-- Search & Filters -->
+      <section class="controls-bar" aria-label="Search and Filters">
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="search-input"
+            class="input search-input"
+            placeholder="Search by question name, # or pattern..."
+            autocomplete="off"
+          />
+        </div>
+        <div class="filters-wrap">
+          <select id="filter-topic" class="select" aria-label="Filter by topic">
+            <option value="all">All Topics</option>
+          </select>
+          <select id="filter-platform" class="select" aria-label="Filter by platform">
+            <option value="all">All Platforms</option>
+          </select>
+          <select id="filter-difficulty" class="select" aria-label="Filter by difficulty">
+            <option value="all">All Difficulties</option>
+          </select>
+          <select id="filter-status" class="select" aria-label="Filter by status">
+            <option value="all">All</option>
+            <option value="solved">Solved</option>
+            <option value="unsolved">Unsolved</option>
+            <option value="revision">Need Revision</option>
+            <option value="duplicates">Flagged Duplicates</option>
+          </select>
+          <button type="button" id="toggle-all-btn" class="btn btn-secondary">Expand All</button>
+        </div>
+      </section>
+
+      <!-- Topic Sections -->
+      <section id="topics-container" class="topics-list" aria-label="Topics"></section>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <p>No questions match your current search or filters.</p>
+        <button type="button" id="clear-filters-btn" class="btn btn-secondary">Clear filters</button>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>CP Tracker &middot; Progress saved locally in your browser via <code>localStorage</code>.</p>
+    </footer>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirm-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <h3 id="modal-title">Reset all progress?</h3>
+      <p class="modal-body">This will clear all solved questions and your streak history from this browser. This action cannot be undone unless you exported a backup.</p>
+      <div class="modal-actions">
+        <button type="button" id="cancel-reset-btn" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="confirm-reset-btn" class="btn btn-danger">Reset Progress</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data/questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
